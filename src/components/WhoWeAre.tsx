@@ -150,9 +150,9 @@ export default function WhoWeAre() {
         {/* ---------- right: text + numbers ---------- */}
         <div className=" w-full lg:w-5/8">
           <div className=" w-full flex items-center gap-1s">
-            <h1 className=" font-caveat text-3xl font-semibold text-[#B5651D]">
+            <p className=" font-caveat text-3xl font-semibold text-[#B5651D]">
               Who we are
-            </h1>
+            </p>
 <span
   aria-hidden="true"
   className="inline-block size-7.5 bg-[#D9822B] -translate-y-3 leftRightAnimation translate-x-1"
