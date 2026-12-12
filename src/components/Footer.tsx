@@ -39,7 +39,7 @@ function GetYourGuideIcon({ className }: { className?: string }) {
 const PHONE = "+94 77 954 9474";
 const PHONE_LINK = "tel:+94779549474";
 const EMAIL = "thecanofy@gmail.com";
-const ADDRESS = ["Kumana", "Sri Lanka"]; // one string per line. Put your real address here.
+const ADDRESS = ["Whisky Point", "Pottuvil"]; // one string per line. Put your real address here.
 
 /* Replace every link with your real page.*/
 const SOCIALS = [
