@@ -210,6 +210,7 @@ export default function Hero() {
 
             {/* mobile only: fixed heading, no typing */}
                <h1 className="font-bebas text-[64px] leading-[1.02] text-[#F7F3E9] md:hidden">
+                  <span className="sr-only">Kumana safari from Arugam Bay. </span>
                        Beyond the Ordinary,
                   <span className="relative block text-[#ff9a3c]">
                     <span className="invisible">{WILD}</span>
@@ -225,6 +226,7 @@ export default function Hero() {
 <h1
   className={`${playfair.className} mt-4 hidden font-medium leading-[1.1] md:block`}
 >
+              <span className="sr-only">Kumana safari from Arugam Bay. </span>
               <span className="block text-[40px] text-[#F7F3E9] sm:text-5xl md:text-[52px] lg:text-[64px]">
                 Beyond the Ordinary,
               </span>
