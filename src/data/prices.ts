@@ -25,9 +25,9 @@ export const SAFARI_FROM_USD: Record<string, number | null> = {
   "kumana-safari": 55,
   "night-safari": 40,
   "adventure-safari": 40,
-  "wilpattu-safari": 60,   // if it is based on request use null
+  "wilpattu-safari": 55,   // if it is based on request use null
   "yala-safari": 60,
-  "udawalawe-safari": 28,
+  "udawalawe-safari": 30,
 };
 export const fromLabel = (slug: string) => {
   const v = SAFARI_FROM_USD[slug];
@@ -117,14 +117,13 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
     beverage: { full: 2, half: 1 },
   },
   /* ---------- YALA ---------- */
-  "yala-safari": {
-    sharedJeep: { half: 30, full: 50 },   // USD per guest, minimum 2 guests
-    sharedPer: "guest",
-    extraGuest: { half: 10, full: 20 },   // not used any more
+"yala-safari": {
+    sharedJeep: { half: 60, full: 110 },   // USD per jeep for 1 or 2 guests
+    extraGuest: { half: 10, full: 20 },    // each extra guest, half day / full day
+    privateJeep: { half: 80, full: 150 },  // USD per jeep (6 guests per jeep)
+    privateInstead: true,                  // private replaces shared (tick one)
     water: 0,
     hotelPickup: 0,
-    privateJeep: { half: 20, full: 40 },  // added on top, once for the whole group
-    privateOnce: true,
     naturalist: { full: 20, half: 15 },
     breakfast: 5,
     lunch: 8,
@@ -132,12 +131,13 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
     beverage: { full: 2, half: 1 },
   },
   /* ---------- WILPATTU ---------- */
-  "wilpattu-safari": {
-    sharedJeep: { full: 110, half: 60 },
-    extraGuest: { half: 10, full: 20 },
+"wilpattu-safari": {
+  sharedJeep: { half: 55, full: 110 },   // USD per jeep for 1 or 2 guests
+  extraGuest: { half: 10, full: 20 },
+  privateJeep: { half: 75, full: 150 },  // USD per jeep (6 guests per jeep)
+  privateInstead: true,                  // private replaces shared (tick one)
     water: 0,
     hotelPickup: 0,
-    privateJeep: 20,
     naturalist: { full: 20, half: 15 },
     breakfast: 5,
     lunch: 8,
@@ -145,14 +145,13 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
     beverage: { full: 2, half: 1 },
   },
   /* ---------- UDAWALAWE ---------- */
-  "udawalawe-safari": {
-    sharedJeep: { h3: 15, h6: 25, full: 35 }, // USD per guest, minimum 2 guests
-    sharedPer: "guest",
-    extraGuest: { full: 0 },                  // not used for Udawalawe any more
+"udawalawe-safari": {
+  sharedJeep: { h3: 30, h6: 55, full: 75 },   // USD per jeep for 1 or 2 guests
+  extraGuest: { h3: 5, h6: 10, full: 15 },    // each extra guest
+  privateJeep: { h3: 40, h6: 75, full: 100 }, // USD per jeep (6 guests per jeep)
+  privateInstead: true,                       // private replaces shared (tick one)
     water: 0,
     hotelPickup: 0,
-    privateJeep: { h3: 30, h6: 40, full: 50 }, // added on top, once for the whole group
-    privateOnce: true,
     naturalist: { full: 20, half: 15 },
     breakfast: 5,
     lunch: 8,
