@@ -123,6 +123,8 @@ export const services: Record<ServiceKey, Service> = {
     })),
     lines: [
       /* ---- always included ---- */
+    lines: [
+      /* ---- jeep ---- */
       {
         key: "shared",
         label: "Shared jeep",
@@ -131,6 +133,14 @@ export const services: Record<ServiceKey, Service> = {
         mode: SHARED_JEEP_UNIT === "jeep" ? "jeep" : "person",
         required: true,
       },
+      {
+        key: "jeep",
+        label: "Private jeep",
+        hint: "Your own jeep, no other guests.",
+        price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
+        mode: "jeep",
+      },
+      /* ---- always included ---- */
       {
         key: "water",
         label: "Bottled water",
