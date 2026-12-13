@@ -472,7 +472,7 @@ export function getLines(
         if (line.key === "shared" && sp?.sharedPer !== "guest") {
           const ex = sp?.extraGuest;
           const perExtra = ex ? (ex[duration] ?? ex.full) : 0;
-          if (perExtra > 0) hint = `Minimum 2 guests. Each extra guest costs $${perExtra}.`;
+          if (perExtra > 0) hint = `Minimum 2 guests ($${perExtra} per extra guest).`;
         }
         if (line.key === "jeep" && sp?.privateOnce) {
           mode = "group";
