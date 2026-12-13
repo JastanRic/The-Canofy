@@ -31,6 +31,7 @@ export const categoryLabels: Record<Category, string> = {
   Wildlife: "Wildlife",
   Landscapes: "Landscapes",
   Guests: "Guests",
+  Others: "Others",
 };
 
 /* folder names inside each park folder (any capital letters are fine) */
@@ -38,4 +39,5 @@ export const categoryFolders: Record<Category, string[]> = {
   Wildlife: ["wildlife", "willide"],
   Landscapes: ["landscape", "landscapes", "ladsgap"],
   Guests: ["guest", "guests"],
+  Others: ["others", "other"],
 };
