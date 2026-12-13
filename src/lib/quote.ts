@@ -2,9 +2,8 @@
    price, and the server (api/booking) uses it again before saving, so a guest
    can never change a price from the browser. */
 import {
-  MAX_GUESTS,
   MAX_PERIOD,
-  TRIP_MAX_GUESTS,
+  maxGuestsFor,
   getLines,
   isTrip,
   tuktuksFor,
