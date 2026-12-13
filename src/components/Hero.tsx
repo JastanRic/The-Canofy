@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Playfair_Display, DM_Sans, Cinzel } from "next/font/google";
 import {
+  CAMPING_MAX_GUESTS,
   MAX_GUESTS,
   MAX_PERIOD,
   SCOOTER_SHORT_STAY_MAX_DAYS,
