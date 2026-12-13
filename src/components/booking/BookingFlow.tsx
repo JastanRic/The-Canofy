@@ -111,7 +111,8 @@ export default function BookingFlow({
   const dn = Number(sp.get("days"));
   const paramDays = Number.isInteger(dn) && dn >= 1 && dn <= MAX_PERIOD ? dn : 0;
   const gn = Number(sp.get("guests"));
-  const paramGuests = Number.isInteger(gn) && gn >= 1 && gn <= MAX_GUESTS ? gn : 0;
+const paramGuests =
+  Number.isInteger(gn) && gn >= 1 && gn <= (isService(s) ? maxGuestsFor(s) : MAX_GUESTS) ? gn : 0;
   const paramUpDown = sp.get("updown") === "1";
   return (
     <Flow
@@ -231,7 +232,7 @@ const [period, setPeriod] = useState(() => {
   const showGuests = !!service && usesGuests(service, type);
   const showPeriod = !!service && usesPeriod(service, type);
   const needsPassport = service === "rental" && !isTrip(type);
-  const guestMax = service === "rental" ? TRIP_MAX_GUESTS : MAX_GUESTS;
+  const guestMax = service ? maxGuestsFor(service) : MAX_GUESTS;
   const typeOpt = svc?.types.find((t) => t.slug === type);
   const lines = useMemo(
     () => (service && type ? getLines(service, type, duration) : []),
