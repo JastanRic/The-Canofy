@@ -8,7 +8,7 @@ export type LegalDoc = {
   sections: LegalSection[];
 };
 
-export const CONTACT_EMAIL = "jastanric@outlook.com";
+export const CONTACT_EMAIL = "thecanofy@gmail.com";
 
 export const privacy: LegalDoc = {
   title: "Privacy Policy",
