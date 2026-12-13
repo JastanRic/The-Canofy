@@ -42,6 +42,7 @@ export type Line = {
   kind?: "day" | "night"; // safari only: day = Kumana/Wilpattu/Yala/Udawalawe, night = Adventure/Night
   only?: Duration; // show only for half or full day (day safaris)
   halfPrice?: number; // price used when Half day is chosen (day safaris)
+  swap?: boolean; // shared jeep and private jeep: tick one, the other unticks
 };
 
 /* Adventure and Night safari have no Half/Full day choice */
@@ -440,6 +441,8 @@ export function getLines(
       let mode = line.mode;
       let label = line.label;
       let hint = line.hint;
+      let required = line.required;
+      let swap = false;
       if (service === "rental" && line.key === "vehicle") {
         label = typeSlug.startsWith("scooter") ? "Scooter rental" : "Tuk-tuk rental";
         hint = typeSlug.startsWith("scooter")
@@ -467,7 +470,17 @@ export function getLines(
           hint = "Your own jeep, no other guests.";
         }
       }
-      return { ...line, label, hint, price, mode };
+      if (service === "safari" && SAFARI_PRICES[typeSlug]?.privateInstead) {
+        if (line.key === "shared") {
+          swap = true;
+          required = false; // the guest can untick it
+        }
+        if (line.key === "jeep") {
+          swap = true;
+          hint = "Your own jeep, good for families. Price per jeep, 6 guests per jeep.";
+        }
+      }
+      return { ...line, label, hint, price, mode, required, swap };
     });
 }
 
