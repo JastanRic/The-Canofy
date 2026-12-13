@@ -90,8 +90,9 @@ export type SafariPrices = {
   extraGuest: { half?: number; h3?: number; h6?: number; full: number };
   water: number;
   hotelPickup: number;
-  privateJeep: number | { half?: number; h3?: number; h6?: number; full: number };
+ privateJeep: number | { half?: number; h3?: number; h6?: number; full: number };
   privateOnce?: boolean; // true = private price is charged once for the whole group
+  privateInstead?: boolean; // true = private jeep REPLACES the shared jeep (tick one, the other unticks)
   naturalist: { full: number; half: number };
   breakfast?: number; // only safaris that offer it
   lunch?: number;
@@ -103,13 +104,12 @@ export type SafariPrices = {
 export const SAFARI_PRICES: Record<string, SafariPrices> = {
   /* ---------- KUMANA ---------- */
   "kumana-safari": {
-    sharedJeep: { half: 30, full: 50 },   // USD per guest, minimum 2 guests
-    sharedPer: "guest",
-    extraGuest: { half: 10, full: 20 },   // not used any more
+    sharedJeep: { half: 55, full: 110 },   // USD per jeep for 1 or 2 guests
+    extraGuest: { half: 10, full: 20 },    // each extra guest, half day / full day
     water: 0,
     hotelPickup: 0,
-    privateJeep: { half: 20, full: 40 },  // added on top, once for the whole group
-    privateOnce: true,
+    privateJeep: { half: 75, full: 150 },  // USD per jeep (6 guests per jeep)
+    privateInstead: true,                  // private replaces shared (tick one)
     naturalist: { full: 20, half: 15 },
     breakfast: 5,
     lunch: 8,
@@ -161,27 +161,25 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   },
   /* ---------- NIGHT SAFARI (no half / full day: the "full" numbers are used) ---------- */
   "night-safari": {
-    sharedJeep: 20,          // USD per guest, minimum 2 guests
-    sharedPer: "guest",
-    extraGuest: { full: 20 },  // not used any more
+    sharedJeep: 40,          // USD per jeep for 1 or 2 guests
+    extraGuest: { full: 10 },  // each extra guest
     water: 0,
     hotelPickup: 0,
-    privateJeep: 20,         // added on top, once for the whole group
-    privateOnce: true,
+    privateJeep: 60,         // USD per jeep (6 guests per jeep)
+    privateInstead: true,    // private replaces shared (tick one)
     naturalist: { full: 20, half: 20 },
     dinner: 10,
     snack: { full: 2, half: 2 },
     beverage: { full: 1, half: 1 },
   },
   /* ---------- ADVENTURE SAFARI (no half / full day: the "full" numbers are used) ---------- */
- "adventure-safari": {
-    sharedJeep: 20,          // USD per guest, minimum 2 guests
-    sharedPer: "guest",
-    extraGuest: { full: 20 },  // not used any more
+  "adventure-safari": {
+    sharedJeep: 40,          // USD per jeep for 1 or 2 guests
+    extraGuest: { full: 10 },  // each extra guest
     water: 0,
     hotelPickup: 0,
-    privateJeep: 20,         // added on top, once for the whole group
-    privateOnce: true,
+    privateJeep: 60,         // USD per jeep (6 guests per jeep)
+    privateInstead: true,    // private replaces shared (tick one)
     naturalist: { full: 15, half: 15 },
     dinner: 10,
     snack: { full: 2, half: 2 },
