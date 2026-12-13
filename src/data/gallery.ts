@@ -1,5 +1,5 @@
 export type ParkSlug = "kumana" | "yala" | "wilpattu" | "udawalawe";
-export type Category = "Wildlife" | "Landscapes" | "Guests";
+export type Category = "Wildlife" | "Landscapes" | "Guests" | "Others";
 
 export type Park = {
   slug: ParkSlug;
@@ -26,7 +26,7 @@ export const parks: Park[] = [
 ];
 
 /* order the sections appear in, and the heading shown for each */
-export const categoryOrder: Category[] = ["Wildlife", "Landscapes", "Guests"];
+export const categoryOrder: Category[] = ["Wildlife", "Landscapes", "Guests", "Others"];
 export const categoryLabels: Record<Category, string> = {
   Wildlife: "Wildlife",
   Landscapes: "Landscapes",
