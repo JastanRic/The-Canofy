@@ -408,7 +408,7 @@ const pickType = (slug: string) => {
     }));
 
   /* "Tick all optional extras" */
-  const optionalLines = lines.filter((l) => !l.required);
+  const optionalLines = lines.filter((l) => !l.required && !l.swap);
   const allOn =
     optionalLines.length > 0 && optionalLines.every((l) => !!extras[l.key]);
   const toggleAll = () =>
@@ -938,7 +938,7 @@ const pickType = (slug: string) => {
                       type="checkbox"
                       checked={on}
                       disabled={l.required}
-                      onChange={() => toggleExtra(l.key, qtyLine)}
+                      onChange={() => toggleExtra(l.swap ? "jeep" : l.key, qtyLine)}
                       className="mt-1 size-4 cursor-pointer accent-[#a15f21] disabled:cursor-not-allowed"
                     />
                     <div className="min-w-0 flex-1">
@@ -950,6 +950,11 @@ const pickType = (slug: string) => {
                         {l.required && (
                           <span className="ml-2 rounded-md bg-[#f0eee5] px-2 py-0.5 font-inter text-[11px] font-medium text-[#7a6550]">
                             Always included
+                          </span>
+                        )}
+                        {l.swap && l.key === "shared" && on && (
+                          <span className="ml-2 rounded-md bg-[#f0eee5] px-2 py-0.5 font-inter text-[11px] font-medium text-[#7a6550]">
+                            Default
                           </span>
                         )}
                       </label>
