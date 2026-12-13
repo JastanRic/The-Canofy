@@ -135,7 +135,7 @@ export default function Hero() {
   const isTrip = tab === "rental" && TRIP_SLUGS.includes(type);
   const showDays = tab === "rental" && !isTrip; // scooter, daily tuk-tuk
   const showGuests = service.hasGuests || isTrip; // safari, camping, the two trips
-  const maxGuests = isTrip ? TRIP_MAX_GUESTS : MAX_GUESTS;
+  const maxGuests = isTrip ? TRIP_MAX_GUESTS : tab === "camping" ? CAMPING_MAX_GUESTS : MAX_GUESTS;
   const guestsShown = Math.min(guests, maxGuests);
    
   /* today (local) = earliest date a guest can pick */
