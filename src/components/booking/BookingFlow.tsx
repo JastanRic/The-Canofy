@@ -23,7 +23,7 @@ import { FALLBACK_LKR_RATE } from "@/data/prices";
 import {
   MAX_GUESTS,
   MAX_PERIOD,
-  TRIP_MAX_GUESTS,
+  maxGuestsFor,
   PAYMENT_NOTE,
   getLines,
   hasDuration,
