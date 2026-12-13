@@ -8,9 +8,8 @@
 import { NextResponse } from "next/server";
 import {
   scooterTypeFor,
-  MAX_GUESTS,
   MAX_PERIOD,
-  TRIP_MAX_GUESTS,
+  maxGuestsFor,
   hasType,
   isService,
   isTrip,
