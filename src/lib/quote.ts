@@ -121,7 +121,7 @@ export function buildQuote(sel: Selection): Quote | null {
 
   const svc = services[sel.service];
   const duration = normalizeDuration(sel.type, sel.duration);
-  const guestCap = sel.service === "rental" ? TRIP_MAX_GUESTS : MAX_GUESTS;
+  const guestCap = maxGuestsFor(sel.service);
   const guests = usesGuests(sel.service, sel.type) ? clamp(sel.guests, 1, guestCap) : 1;
   const period = usesPeriod(sel.service, sel.type) ? clamp(sel.period, 1, MAX_PERIOD) : 1;
   const tuktuks = sel.service === "rental" && isTrip(sel.type) ? tuktuksFor(guests) : 1;
