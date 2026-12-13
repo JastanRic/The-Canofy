@@ -122,8 +122,6 @@ export const services: Record<ServiceKey, Service> = {
       kind: KINDS[p.slug],
     })),
     lines: [
-      /* ---- always included ---- */
-    lines: [
       /* ---- jeep ---- */
       {
         key: "shared",
@@ -158,13 +156,6 @@ export const services: Record<ServiceKey, Service> = {
         required: true,
       },
       /* ---- optional ---- */
-      {
-        key: "jeep",
-        label: "Private jeep",
-        hint: "Your own jeep, no other guests.",
-        price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
-        mode: "jeep",
-      },
       {
         key: "guide",
         label: "Naturalist",
@@ -477,6 +468,11 @@ export function getLines(
         if (line.key === "shared" && sp?.sharedPer === "guest") {
           mode = "guestMin";
           hint = "Per guest. Minimum 2 guests.";
+        }
+        if (line.key === "shared" && sp?.sharedPer !== "guest") {
+          const ex = sp?.extraGuest;
+          const perExtra = ex ? (ex[duration] ?? ex.full) : 0;
+          if (perExtra > 0) hint = `Minimum 2 guests. Each extra guest costs $${perExtra}.`;
         }
         if (line.key === "jeep" && sp?.privateOnce) {
           mode = "group";
