@@ -994,7 +994,7 @@ const pickType = (slug: string) => {
                   </li>
 
                   {/* park entrance ticket: sits after Hotel pickup, ticked by default */}
-                  {park && l.key === "pickup" && (
+                  {park && l.key === "jeep" && (
                     <li className="py-3">
                       <div className="flex items-start gap-3">
                         <input
