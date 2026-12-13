@@ -42,6 +42,7 @@ const PHONE = "+94 77 954 9474";
 const PHONE_LINK = "tel:+94779549474";
 const EMAIL = "thecanofy@gmail.com";
 const ADDRESS = ["Whisky Point", "Pottuvil"]; // one string per line. Put your real address here.
+const MAP_LINK = "https://maps.app.goo.gl/FRCLKty2FMKxo8cq9"; // Google Maps location of the address
 
 /* Replace every link with your real page.*/
 const SOCIALS = [
@@ -156,17 +157,23 @@ export default function Footer() {
               <IoMailOpenOutline className="size-5 shrink-0 text-[#e77b2a]" />
               <span className="break-all">{EMAIL}</span>
             </a>
-            <div className="flex items-start gap-2">
-              <IoLocationOutline className="mt-0.5 size-5 shrink-0 text-[#e77b2a]" />
-              <p>
-                {ADDRESS.map((line, i) => (
-                  <React.Fragment key={line}>
-                    {i > 0 && <br />}
-                    {line}
-                  </React.Fragment>
-                ))}
-              </p>
-            </div>
+<a
+  href={MAP_LINK}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Open our location in Google Maps"
+  className="flex items-start gap-2 transition hover:text-[#e77b2a]"
+>
+  <IoLocationOutline className="mt-0.5 size-5 shrink-0 text-[#e77b2a]" />
+  <p>
+    {ADDRESS.map((line, i) => (
+      <React.Fragment key={line}>
+        {i > 0 && <br />}
+        {line}
+      </React.Fragment>
+    ))}
+  </p>
+</a>
           </div>
 
           {/* : centered, white, no text */}
