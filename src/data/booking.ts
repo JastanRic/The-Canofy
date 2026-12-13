@@ -338,6 +338,9 @@ export const parkOf = (slug: string | null | undefined) =>
 /* the two tuk-tuk trips: guests (not days), one tuk-tuk carries 3, pickup place needed */
 export const TRIP_SLUGS = ["tuktuk-two", "tuktuk-three"];
 export const TRIP_MAX_GUESTS = 30;
+export const CAMPING_MAX_GUESTS = 4;
+export const maxGuestsFor = (service: ServiceKey) =>
+  service === "rental" ? TRIP_MAX_GUESTS : service === "camping" ? CAMPING_MAX_GUESTS : MAX_GUESTS;
 export const TUKTUK_SEATS = 3;
 export const isTrip = (type: string | null | undefined) =>
   !!type && TRIP_SLUGS.includes(type);
