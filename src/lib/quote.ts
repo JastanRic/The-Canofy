@@ -139,7 +139,10 @@ export function buildQuote(sel: Selection): Quote | null {
         ? guests
         : clamp(raw, 0, guests)
       : 1;
-    const included = !!l.required || raw > 0;
+    const included =
+      l.swap && l.key === "shared"
+        ? Number(sel.extras?.jeep ?? 0) === 0 // shared is on unless private is ticked
+        : !!l.required || raw > 0;
 
     let amount = 0;
     let detail = "";
