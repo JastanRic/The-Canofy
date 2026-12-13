@@ -87,7 +87,7 @@ export async function POST(req: Request) {
   const svc = services[service];
   const guests = Math.floor(Number(body.guests));
   const period = Math.floor(Number(body.period));
-  const guestCap = service === "rental" ? TRIP_MAX_GUESTS : MAX_GUESTS;
+  const guestCap = maxGuestsFor(service);
   if (usesGuests(service, type) && !(guests >= 1 && guests <= guestCap)) {
     return fail(`Guests must be between 1 and ${guestCap}.`);
   }
