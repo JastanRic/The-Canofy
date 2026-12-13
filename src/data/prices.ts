@@ -214,7 +214,7 @@ export const RENTAL_PRICES: Record<string, RentalPrice> = {
   "scooter-two": { usd: 6, unit: "day", helmet: 1, hotelDelivery: 1 },
   "tuktuk-one": { usd: 15, unit: "day" },
   "tuktuk-two": { usd: 10, unit: "trip" },
-  "tuktuk-three": { usd: 8, unit: "trip" },
+  "tuktuk-three": { usd: 5, unit: "trip" },
   "tuktuk-four": { usd: null, unit: "trip" },
 };
 
