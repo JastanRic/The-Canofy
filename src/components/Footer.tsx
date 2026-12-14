@@ -52,10 +52,10 @@ const SOCIALS = [
   { label: "X", href: "https://x.com/TheCanofy", Icon: FaXTwitter },
   { label: "Threads", href: "https://www.threads.com/@the_canofy", Icon: FaThreads },
   { label: "TikTok", href: "https://www.tiktok.com/@thecanofy", Icon: FaTiktok },
-  { label: "YouTube", href: "https://www.youtube.com/", Icon: FaYoutube },
+  { label: "YouTube", href: "https://www.youtube.com/@thecanofy", Icon: FaYoutube },
   { label: "Pinterest", href: "https://pin.it/4MRS6Zyj1", Icon: FaPinterestP },
   { label: "Snapchat", href: "https://www.snapchat.com/add/thecanofy?share_id=0OIoWcBd3hY&locale=en-GB", Icon: FaSnapchatGhost },
-  { label: "TripAdvisor", href: "https://www.tripadvisor.com/", Icon: FaTripadvisor },
+{ label: "TripAdvisor", href: "https://www.tripadvisor.com/Attraction_Review-g608525-d34874209-Reviews-The_Canofy-Pottuvil_Arugam_Bay_Eastern_Province.html", Icon: FaTripadvisor },
 ];
 
 /* Same sections and order as the top menu, so every link goes to a real place */
