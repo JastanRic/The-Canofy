@@ -90,7 +90,7 @@ export default function Footer() {
     >
       <Image
         src="/images/footer/footer-bg.jpg"
-        alt=""
+        alt="Arugam Bay coast at sunset"
         fill
         priority
         className="object-cover object-top"
