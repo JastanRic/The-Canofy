@@ -198,7 +198,7 @@ export default function About() {
             {POSTER && (
               <Image
                 src={POSTER}
-                alt=""
+                alt="The Canofy safari guides and guests in Kumana"
                 fill
                 sizes="(max-width: 1024px) 90vw, 600px"
                 className="object-cover"
