@@ -67,21 +67,45 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: "The Canofy",
-              alternateName: ["Canofy", "The Canofy Kumana Safari"],
-              url: "https://www.thecanofy.com/",
-              sameAs: [
-                "https://www.instagram.com/the_canofy/",
-                "https://www.facebook.com/share/1APXA9b8cL/",
-                "https://x.com/TheCanofy",
-                "https://www.threads.com/@the_canofy",
-                "https://www.tiktok.com/@thecanofy",
-                "https://www.youtube.com/@thecanofy",
-              ],
-            }),
+__html: JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.thecanofy.com/#website",
+      url: "https://www.thecanofy.com/",
+      name: "The Canofy",
+      alternateName: ["Canofy"],
+      publisher: { "@id": "https://www.thecanofy.com/#business" },
+    },
+    {
+      "@type": "TravelAgency",
+      "@id": "https://www.thecanofy.com/#business",
+      name: "The Canofy",
+      url: "https://www.thecanofy.com/",
+      logo: "https://www.thecanofy.com/images/logo.png",
+      image: "https://www.thecanofy.com/images/og.jpeg",
+      description:
+        "Kumana National Park jeep safaris from Arugam Bay and Whisky Point, plus Yala and Udawalawe safaris, scooter and tuk-tuk rentals and camping.",
+      telephone: "+94779549474",
+      email: "thecanofy@gmail.com",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Whisky Point",
+        addressLocality: "Pottuvil",
+        addressCountry: "LK",
+      },
+      sameAs: [
+        "https://www.instagram.com/the_canofy/",
+        "https://www.facebook.com/share/1APXA9b8cL/",
+        "https://x.com/TheCanofy",
+        "https://www.threads.com/@the_canofy",
+        "https://www.tiktok.com/@thecanofy",
+        "https://www.youtube.com/@thecanofy",
+      ],
+    },
+  ],
+}),
           }}
         />
         <NavBar />
