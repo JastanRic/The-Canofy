@@ -77,7 +77,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 const card =
   "rounded-3xl border border-[#c9a36a] bg-[#fffaf2] p-6 shadow-[0_30px_60px_-30px_rgba(97,61,29,.55)]";
 const input =
-  "w-full rounded-xl border border-[#d9c7a8] bg-white px-4 py-3 font-inter text-sm text-[#2b1d10] outline-none transition focus:border-[#a15f21] focus:ring-2 focus:ring-[#a15f21]/20";
+  "w-full rounded-xl border border-[#d9c7a8] bg-white px-4 py-3 font-inter text-base text-[#2b1d10] outline-none transition focus:border-[#a15f21] focus:ring-2 focus:ring-[#a15f21]/20";
 const primaryBtn =
   "inline-flex items-center justify-center gap-2 rounded-full bg-[#a15f21] px-7 py-3 font-inter text-sm font-semibold text-white transition-colors hover:bg-[#7d4a19] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21] disabled:cursor-not-allowed disabled:opacity-60";
 const ghostBtn =
