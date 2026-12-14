@@ -187,7 +187,7 @@ export default function Hero() {
         <Image
           className="object-cover object-[62%_30%] md:object-[52%_28%]"
           src="/images/hero/hero-bg.jpg"
-          alt=""
+          alt="Safari jeep in Kumana National Park, Sri Lanka"
           fill
           priority
           sizes="100vw"
@@ -209,29 +209,35 @@ export default function Hero() {
               Exclusive adventures in Kumana
             </p>
 
-            {/* mobile only: fixed heading, no typing */}
-               <h1 className="font-bebas text-[64px] leading-[1.02] text-[#F7F3E9] md:hidden">
-                  <span className="sr-only">Kumana safari from Arugam Bay. </span>
-                       Beyond the Ordinary,
-                  <span className="relative block text-[#ff9a3c]">
-                    <span className="invisible">{WILD}</span>
-                    <span className="absolute left-0 top-0 whitespace-nowrap">{wild}</span>
-                  </span>
-                 <span
-                   className="mt-2.5 block h-[3px] w-[70px] origin-left rounded-sm bg-[#ff9a3c] transition-transform duration-100 ease-linear"
-                   style={{ transform: `scaleX(${wild.length / WILD.length})` }}
-                 />
-               </h1>
+{/* the ONE real heading for search engines and screen readers */}
+<h1 className="sr-only">
+  Kumana Safari from Arugam Bay: Beyond the Ordinary, Into the Wild
+</h1>
+
+{/* mobile only: fixed heading, no typing */}
+<div
+  aria-hidden="true"
+  className="font-bebas text-[64px] leading-[1.02] text-[#F7F3E9] md:hidden"
+>
+  Beyond the Ordinary,
+  <span className="relative block text-[#ff9a3c]">
+    <span className="invisible">{WILD}</span>
+    <span className="absolute left-0 top-0 whitespace-nowrap">{wild}</span>
+  </span>
+  <span
+    className="mt-2.5 block h-[3px] w-[70px] origin-left rounded-sm bg-[#ff9a3c] transition-transform duration-100 ease-linear"
+    style={{ transform: `scaleX(${wild.length / WILD.length})` }}
+  />
+</div>
 
 {/* desktop only: the existing typing heading */}
-<h1
+<div
+  aria-hidden="true"
   className={`${playfair.className} mt-4 hidden font-medium leading-[1.1] md:block`}
 >
-              <span className="sr-only">Kumana safari from Arugam Bay. </span>
               <span className="block text-[40px] text-[#F7F3E9] sm:text-5xl md:text-[52px] lg:text-[64px]">
                 Beyond the Ordinary,
               </span>
-              <span className="sr-only">{PHRASES[0]}</span>
               <span
                 aria-hidden="true"
                 className="relative mt-1 inline-block text-[44px] italic sm:text-[54px] md:text-[58px] lg:text-[72px]"
@@ -242,7 +248,7 @@ export default function Hero() {
                   {typed}
                 </span>
               </span>
-            </h1>
+            </div>
 
             {/* description */}
             <p
